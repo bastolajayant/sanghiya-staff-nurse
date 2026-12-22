@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "nurse5th-20261222-0934";
+const CACHE_NAME = "nurse5th-20261222-1733";
 const PRECACHE = [
   "./",
   "./index.html",

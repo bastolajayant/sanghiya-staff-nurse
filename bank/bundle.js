@@ -18158,6 +18158,158 @@ window.PAPER2_PROMPTS = [
     "nepal_context_tip": "Include a compact 4-row Device | Flow | FiO₂ table!"
   },
   {
+    "id": "p2-a-0015",
+    "section": "A",
+    "unit": "U02",
+    "marks": 5,
+    "time_min": 6,
+    "prompt": "Describe the anatomy of the heart (layers, chambers, valves) and trace the pathway of blood flow and electrical conduction.",
+    "key_points": [
+      "Location/size: fist-sized (~250–350 g) in mediastinum, tilted slightly left. 3 layers: Pericardium, Myocardium (thickest in LV), Endocardium.",
+      "4 chambers: RA & RV (deoxygenated); LA & LV (oxygenated). 4 valves ('Try Pulling My Aorta'): Tricuspid, Pulmonary, Mitral/Bicuspid, Aortic.",
+      "Blood flow: Body → Vena Cava → RA → Tricuspid → RV → Pulmonary valve → Pulmonary artery → Lungs → Pulmonary veins → LA → Mitral → LV → Aortic valve → Aorta → Body.",
+      "Conduction: SA node (pacemaker 60–100/min) → AV node → Bundle of His → Bundle branches → Purkinje fibers. CO = HR × SV (~5 L/min)."
+    ],
+    "nepal_context_tip": "A quick 30-second labeled flow diagram earns easy structural marks!"
+  },
+  {
+    "id": "p2-a-0016",
+    "section": "A",
+    "unit": "U04",
+    "marks": 5,
+    "time_min": 6,
+    "prompt": "What is Dengue fever? Describe its vector and practical prevention strategies in Nepal ('Search and Destroy').",
+    "key_points": [
+      "Acute viral disease (DENV 1–4, 'break-bone fever') spread by day-biting female Aedes aegypti (and albopictus) breeding in clean stagnant water.",
+      "3 Ds memory trick: Daytime biter → Drain clean water → Destroy larvae weekly (breaks 7–10 day cycle).",
+      "Household actions: empty/scrub/cover drums, tanks, flower pots, AC/fridge trays, old tyres, bottles; full-sleeve light clothes, DEET/picaridin repellent, daytime mosquito nets for babies/elderly.",
+      "Community (EDCD / MoHFS Nepal): ward 'Search and Destroy' campaigns, monsoon-to-Kartik vigilance (Terai + KTM/Pokhara/Chitwan), early reporting/referral, targeted fogging only in outbreak pockets."
+    ],
+    "nepal_context_tip": "Note NO aspirin/NSAIDs in dengue care — always write 'Search and Destroy'!"
+  },
+  {
+    "id": "p2-a-0017",
+    "section": "A",
+    "unit": "U03",
+    "marks": 5,
+    "time_min": 6,
+    "prompt": "Outline primary emergency nursing management of a patient with severe head injury in the Emergency Department (ABCDE + brain protection).",
+    "key_points": [
+      "A — Airway + C-spine: rigid collar, jaw thrust (NO head tilt!), suction gently, prepare intubation if GCS ≤8.",
+      "B — Breathing: high-flow O₂ (target SpO₂ ≥94–95%) to prevent hypoxia & hypercapnia.",
+      "C — Circulation: control scalp bleeding (gentle pressure), 2 large-bore IVs, isotonic fluids (0.9% NS; avoid hypotonic), keep SBP ≥90–100 mmHg.",
+      "D — Disability: GCS, pupils (size/equality/light), limb movement, blood glucose. E — Exposure: check hidden trauma + prevent hypothermia.",
+      "Brain protection: HOB 30° neutral neck, urgent head CT, mannitol/hypertonic saline per order. NO nasal tube/nasal suction if basal skull fracture signs (raccoon eyes, Battle sign, CSF leak!)."
+    ],
+    "nepal_context_tip": "Highlight 'ABCDE + 30° + No Nasal Tube if CSF leak'!"
+  },
+  {
+    "id": "p2-a-0018",
+    "section": "A",
+    "unit": "U03",
+    "marks": 10,
+    "time_min": 13,
+    "prompt": "Explain the pathophysiology and comprehensive nursing management of Cirrhosis of the Liver.",
+    "key_points": [
+      "Pathophysiology: chronic injury (alcohol, Hep B/C, fatty liver) → hepatocyte necrosis → stellate-cell fibrosis/nodules → (1) Portal hypertension (ascites, esophageal varices, splenomegaly/↓platelets, caput medusae); (2) ↓Synthesis (↓albumin→edema, ↓clotting→bleeding); (3) ↓Clearance (↑ammonia→hepatic encephalopathy/asterixis, ↑bilirubin→jaundice/pruritus).",
+      "Monitor: daily weight, abdominal girth (same spot/time), strict I&O, vitals, jaundice, confusion/flapping tremor.",
+      "Ascites: low-sodium diet (~2 g/d), fluid restriction if ordered, spironolactone/furosemide, paracentesis (empty bladder FIRST!).",
+      "Bleeding & encephalopathy: soft toothbrush, electric razor, avoid IM/aspirin/NSAIDs; lactulose (target 2–3 soft stools/d), avoid sedatives/constipation, fall safety.",
+      "Teaching: strict alcohol cessation, high-calorie small meals, cool skin care/trimmed nails, avoid excess paracetamol/untested herbals."
+    ],
+    "nepal_context_tip": "Memory trick A-B-C-D-J: Ascites | Bleeding | Confusion | Damaged veins | Jaundice."
+  },
+  {
+    "id": "p2-a-0019",
+    "section": "A",
+    "unit": "U03",
+    "marks": 10,
+    "time_min": 13,
+    "prompt": "Describe the pre-operative and post-operative nursing care of a patient undergoing surgery for Acute Appendicitis.",
+    "key_points": [
+      "Pre-op (5m): NPO + IV fluids; NEVER give heat, laxatives, or enema (rupture risk!); semi-Fowler's knees flexed; watch pain migration/sudden relief + rigid board-like abdomen (= perforation!); CBC/USG + IV antibiotics (analgesics per surgeon); written informed consent, skin prep, remove jewelry/dentures, void before OT.",
+      "Post-op (5m): airway/vitals/SpO₂ (watch fever); semi-Fowler's once awake + deep breathing/coughing/early ambulation; NPO until bowel sounds/flatus return → sips → soft → normal diet; inspect dressing/drain for bleeding/pus; pain control, I&O (void within 6–8 hr), discharge warning signs & avoid heavy lifting."
+    ],
+    "nepal_context_tip": "Put Pre-op vs Post-op in a crisp 2-column table or clear 5+5 headings!"
+  },
+  {
+    "id": "p2-a-0020",
+    "section": "A",
+    "unit": "U04",
+    "marks": 5,
+    "time_min": 6,
+    "prompt": "Explain the steps of Family Planning counseling using the 'GATHER' approach.",
+    "key_points": [
+      "G — Greet: warm welcome, privacy & confidentiality, build trust.",
+      "A — Ask: age, parity, reproductive goals, medical history, past contraceptive use.",
+      "T — Tell: explain available methods clearly (how it works, efficacy, side effects, pros/cons) using visual aids.",
+      "H — Help: support client to choose the method fitting their health/lifestyle (never coerce!).",
+      "E — Explain: how to use chosen method, side effects, danger signs, and when to return.",
+      "R — Return / Follow-up: set follow-up visit, invite questions, provide backup (condoms) if needed, thank client."
+    ],
+    "nepal_context_tip": "Write each letter of G-A-T-H-E-R large and bold, linking Nepal clinics (Depo, Copper-T, Implant)."
+  },
+  {
+    "id": "p2-b-0010",
+    "section": "B",
+    "unit": "U05",
+    "marks": 5,
+    "time_min": 6,
+    "prompt": "Describe the postnatal assessment and nursing care of a mother using the 'BUBBLE-HE' framework, including Nepal's PNC visit schedule.",
+    "key_points": [
+      "B — Breasts (engorgement/cracked nipples, BF within 1 hr, proper latch). U — Uterus (firm/central fundus, drops ~1 cm/d; massage if boggy).",
+      "B — Bladder (void within ~6 hr; full bladder displaces uterus→PPH!). B — Bowels (fluids, fiber, prevent constipation).",
+      "L — Lochia (Rubra d1–3/4 → Serosa d4–10 → Alba d10+; flag heavy/foul odor). E — Episiotomy/REEDA (Redness, Edema, Ecchymosis, Discharge, Approximation; sitz bath/pad hygiene).",
+      "H — Homan's/DVT signs (calf pain/swelling/redness; early ambulation). E — Emotional (bonding; distinguish baby blues vs postpartum depression).",
+      "Nepal PNC schedule: within 24 hr, Day 3, Day 7, and 6 weeks (42 days) + iron/folate/calcium/Vit A & FP counseling."
+    ],
+    "nepal_context_tip": "Underline 'BUBBLE-HE + Lochia R-S-A' and all 4 Nepal PNC timings!"
+  },
+  {
+    "id": "p2-b-0011",
+    "section": "B",
+    "unit": "U05",
+    "marks": 5,
+    "time_min": 6,
+    "prompt": "List the step-by-step immediate essential care of a normal newborn at birth (Nepal SBA/HBB standard).",
+    "key_points": [
+      "1. Dry & stimulate immediately on mother's abdomen; discard wet towel; note birth time.",
+      "2. Assess breathing/cry (suction only if visibly blocked; if apneic → start HBB bag-and-mask within Golden Minute!).",
+      "3. Warmth: skin-to-skin on mother's chest, cap, dry blanket (delay bathing ≥24 hr!).",
+      "4. Cord care: delayed clamping 1–3 min, sterile cut/tie, apply 7.1% chlorhexidine gel (Navi Malam) once at birth.",
+      "5. APGAR at 1 & 5 min. 6. Early breastfeeding (colostrum) within 1 hour.",
+      "7. Eye care (1% tetracycline per protocol) + Vitamin K IM (1 mg term / 0.5 mg preterm). 8. Weigh (≥2.5 kg), ID tag, exam, BCG (upper RIGHT arm) & rooming-in."
+    ],
+    "nepal_context_tip": "Memory trick D-B-W-C-A-B-E-V — always mention 7.1% CHX (Navi Malam) for Nepal!"
+  },
+  {
+    "id": "p2-b-0012",
+    "section": "B",
+    "unit": "U06",
+    "marks": 10,
+    "time_min": 13,
+    "prompt": "Define breast disorders. Describe nursing management of Breast Cancer (including post-mastectomy arm precautions) and prevention/early detection strategies.",
+    "key_points": [
+      "Definition (2m): benign (mastitis, abscess, fibroadenoma, fibrocystic change) vs malignant (breast cancer) abnormalities of breast tissue/ducts/skin.",
+      "Nursing mgmt (4m): pre-op fear/body-image counseling; post-op arm care (lymphedema prevention!) — elevate on pillow, NO BP, NO IV, NO blood draw, NO injections on operated arm!, gentle arm exercises; JP drain/wound monitoring; chemo/radiation side-effect support (nausea, alopecia, skin care, prosthesis/rehab).",
+      "Prevention & early detection (4m): monthly Breast Self-Exam (BSE, ~7 days after period starts), Clinical Breast Exam (CBE), mammography per guideline; healthy weight/exercise/fruits & veggies/no smoking or alcohol; breastfeeding & avoiding unnecessary long-term hormones."
+    ],
+    "nepal_context_tip": "Highlight 'Operated arm: NO BP, NO IV, NO Needle!' — examiner favorite!"
+  },
+  {
+    "id": "p2-b-0013",
+    "section": "B",
+    "unit": "U07",
+    "marks": 10,
+    "time_min": 13,
+    "prompt": "List the clinical features of Childhood Leukemia and outline priority nursing care.",
+    "key_points": [
+      "Clinical features (3m — '3 Ls'): Low RBC (anemia: pallor, fatigue, dyspnea); Low WBC (faulty immunity: persistent fever, mouth sores, recurrent infections); Low Platelets (bleeding: bruising, petechiae, epistaxis, gum bleed); plus marrow crowding (bone/joint pain, limping, lymphadenopathy, hepatosplenomegaly).",
+      "Nursing care (7m): (1) Prevent INFECTION (top priority — neutropenia!): strict handwashing, clean/private room, avoid sick visitors/raw food, report fever ≥38°C immediately; (2) Prevent BLEEDING: soft toothbrush, no sharp toys/contact sports, NO IM injections or rectal temps, gentle pressure post-venipuncture; (3) Fatigue/anemia rest + safe transfusion; (4) Chemo extravasation watch, antiemetics, hydration, gentle mouth care (mucositis); (5) Small high-calorie/protein soft meals; (6) Family emotional support, play, discharge danger signs."
+    ],
+    "nepal_context_tip": "Always list Infection prevention & Bleeding prevention as the first two headings!"
+  },
+  {
     "id": "p2-b-0007",
     "section": "B",
     "unit": "U08",
