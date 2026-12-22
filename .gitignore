@@ -1,0 +1,12 @@
+private/*
+!private/.gitkeep
+all extra/
+notes/all-extra-index.md
+backups/*
+publish/
+!backups/.gitkeep
+.firecrawl/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nurse 5th">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Sanghiya Staff Nurse 5th — Daily MCQ</title>
+  <link rel="stylesheet" href="style.css?v=20261222-0934">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <strong>Sanghiya Nurse 5th</strong>
+        <span class="subtitle" id="countdown-badge">Exam: Falgun 8, 2083</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <button type="button" class="nav-btn is-active" data-view="home">Practice</button>
+        <button type="button" class="nav-btn" data-view="lab">Study Lab</button>
+        <button type="button" class="nav-btn" data-view="paper2">Paper II</button>
+        <button type="button" class="nav-btn" data-view="dashboard">Dashboard</button>
+        <button type="button" class="nav-btn" data-view="bank">Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container">
+    <!-- HOME / PRACTICE VIEW -->
+    <section id="view-home" class="view">
+      <div id="backup-warning" class="banner banner-warn" hidden>
+        Backup is over 7 days old. Go to <strong>Bank → Export Backup</strong> to keep your progress safe.
+      </div>
+      <div id="storage-warning" class="banner banner-danger" hidden></div>
+
+      <div class="stats-strip" role="status" aria-live="polite">
+        <div class="stat"><span class="stat-val" id="stat-due">0</span><span class="stat-lbl">Due Today</span></div>
+        <div class="stat"><span class="stat-val" id="stat-streak">0d</span><span class="stat-lbl">Streak</span></div>
+        <div class="stat"><span class="stat-val" id="stat-bank">0</span><span class="stat-lbl">Active MCQs</span></div>
+        <div class="stat"><span class="stat-val" id="stat-days">—</span><span class="stat-lbl">Days Left</span></div>
+      </div>
+
+      <div class="scope-row">
+        <span class="label-inline">Syllabus scope:</span>
+        <div class="segmented" role="group" aria-label="Syllabus scope filter">
+          <button type="button" class="seg-btn is-active" data-scope="federal+shared">Federal + Shared</button>
+          <button type="button" class="seg-btn" data-scope="all">All</button>
+          <button type="button" class="seg-btn" data-scope="gandaki">Gandaki</button>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card" id="btn-mode-floor">
+          <span class="mode-tag">Shift Floor · ~25 min</span>
+          <strong>25 Daily MCQs</strong>
+          <span>Due Box 1–2 reviews + weak units</span>
+        </button>
+        <button type="button" class="mode-card mode-card-primary" id="btn-mode-target">
+          <span class="mode-tag">Daily Target · ~50 min</span>
+          <strong>45 Daily MCQs</strong>
+          <span>Reviews (cap 20) + weak units + Part I</span>
+        </button>
+        <button type="button" class="mode-card mode-card-mock" id="btn-mode-mock">
+          <span class="mode-tag">PSC Exam Sim · 45:00</span>
+          <strong>50-Q Timed Mock</strong>
+          <span>10+10+30 exact weight · −0.40 wrong</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>Unit Drill</h2>
+        <select id="pattern-filter" aria-label="Filter by question pattern">
+          <option value="all">All patterns</option>
+          <option value="except_trap">EXCEPT / NOT traps</option>
+          <option value="priority_first">Priority / FIRST</option>
+          <option value="calc">Calculations / ABG</option>
+          <option value="nepal_protocol">Nepal Protocol / Acts</option>
+          <option value="vignette">Clinical Vignettes</option>
+          <option value="recall">Direct Recall</option>
+        </select>
+      </div>
+      <div id="unit-grid" class="unit-grid"></div>
+      <p class="hint">Exam hall rule (PSC Note 6): write strictly <strong>CAPITAL A, B, C, D</strong>. Wrong = −0.40 (EV positive if even 1 option eliminated).</p>
+    </section>
+
+    <!-- QUIZ RUNNER VIEW -->
+    <section id="view-quiz" class="view" hidden>
+      <div class="quiz-head">
+        <button type="button" class="btn-ghost" id="btn-quiz-exit">← Exit</button>
+        <div class="quiz-meta">
+          <span id="quiz-progress">1 / 45</span>
+          <span id="quiz-timer" class="timer" hidden>45:00</span>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="btn-quiz-finish" hidden>Submit Mock</button>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="quiz-bar" class="progress-fill"></div></div>
+
+      <div id="quiz-summary" class="card" hidden></div>
+
+      <article id="quiz-card" class="card">
+        <div class="pill-row">
+          <span class="pill" id="q-unit">IA</span>
+          <span class="pill pill-muted" id="q-subtopic">subtopic</span>
+          <span class="pill pill-muted" id="q-pattern">recall</span>
+          <span class="pill pill-warn" id="q-box" hidden>Box 1</span>
+        </div>
+
+        <p id="q-stem" class="stem"></p>
+
+        <div class="conf-row" role="group" aria-label="Confidence level">
+          <span class="conf-lbl">Confidence:</span>
+          <button type="button" class="conf-btn is-active" data-conf="sure">Sure</button>
+          <button type="button" class="conf-btn" data-conf="50-50">50-50</button>
+          <button type="button" class="conf-btn" data-conf="guess">Guess</button>
+        </div>
+
+        <div id="q-options" class="options" role="group" aria-label="Answer choices"></div>
+
+        <div id="q-feedback" class="feedback" hidden>
+          <div id="fb-verdict" class="fb-verdict"></div>
+          <p id="fb-explanation" class="fb-explanation"></p>
+          <div id="fb-meta" class="fb-meta"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-ghost btn-sm" id="btn-flag">Flag error</button>
+          <div class="quiz-nav-btns">
+            <button type="button" class="btn-ghost" id="btn-prev" hidden>Prev</button>
+            <button type="button" class="btn-ghost" id="btn-clear" hidden>Leave Blank</button>
+            <button type="button" class="btn-primary" id="btn-next" hidden>Next →</button>
+          </div>
+        </div>
+      </article>
+
+      <div id="mock-palette" class="mock-palette" hidden aria-label="Question navigator"></div>
+    </section>
+
+    <!-- STUDY LAB VIEW -->
+    <section id="view-lab" class="view" hidden>
+      <div class="section-head">
+        <h2>Interactive Visual Study Lab</h2>
+        <span class="pill pill-ok">No-Calc · Nepal Protocol</span>
+      </div>
+      <p class="hint">Visual memory aids for the highest-yield topics (based on official PSC syllabus <code>2080/10/22</code> &amp; ExamsNepal benchmark: Midwifery is the toughest subject at 62%, top 10% score 75%+ overall). Full reference notes: <code>notes/high-yield-cheatsheet.md</code> &amp; <code>notes/source-directory.md</code>.</p>
+      <div id="lab-root" class="stack"></div>
+    </section>
+
+    <!-- PAPER II VIEW -->
+    <section id="view-paper2" class="view" hidden>
+      <div class="section-head">
+        <h2>Paper II Subjective Outlines</h2>
+        <div class="segmented" role="group" aria-label="Paper II section filter">
+          <button type="button" class="seg-btn is-active" data-p2="all">All</button>
+          <button type="button" class="seg-btn" data-p2="A">Sec A</button>
+          <button type="button" class="seg-btn" data-p2="B">Sec B</button>
+        </div>
+      </div>
+      <div id="p2-blueprint" class="card stack-sm" style="margin-bottom:0.85rem"></div>
+      <div id="p2-timer-bar" class="card p2-timer-bar" hidden>
+        <span id="p2-timer-label">Writing timer</span>
+        <strong id="p2-timer-val" class="timer">06:00</strong>
+        <button type="button" class="btn-ghost btn-sm" id="p2-timer-stop">Stop</button>
+      </div>
+      <div id="p2-list" class="p2-list"></div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view" hidden>
+      <div class="section-head">
+        <h2>Weak-Area Dashboard</h2>
+        <button type="button" class="btn-secondary btn-sm" id="btn-drill-weak">Drill Top Weak Unit</button>
+      </div>
+      <p class="hint">Sorted by <code>weight × (1 − effective accuracy)</code>. Lucky <strong>Guess</strong> hits count as 0 toward mastery so gaps surface honestly.</p>
+
+      <div tabindex="0" role="region" aria-labelledby="weakness-caption" class="table-wrapper card">
+        <table class="weak-table">
+          <caption id="weakness-caption" class="sr-only">Unit performance and weakness priority</caption>
+          <thead>
+            <tr>
+              <th>Unit</th>
+              <th>Weight</th>
+              <th>Attempts</th>
+              <th>Eff. Acc.</th>
+              <th>Raw Acc.</th>
+              <th>Priority</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="weakness-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Mock Exam History</h3>
+          <div id="mock-history"></div>
+        </div>
+        <div class="card">
+          <h3>Flagged Questions</h3>
+          <div id="flagged-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANK & BACKUP VIEW -->
+    <section id="view-bank" class="view" hidden>
+      <div class="card stack">
+        <h2>Import Questions JSON</h2>
+        <p class="hint">Load a unit JSON file (e.g. <code>U03-med-surg.json</code>) or your local paid pack from <code>private/</code>. Stored only in this browser's <code>localStorage</code> — never uploaded anywhere.</p>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-include-drafts">
+          <span>Also include <code>status: "draft"</code> questions (not recommended for daily drills)</span>
+        </label>
+        <div class="btn-row">
+          <label class="btn-primary file-btn">
+            Choose Questions JSON
+            <input type="file" id="input-import-bank" accept=".json,application/json" hidden>
+          </label>
+          <button type="button" class="btn-ghost" id="btn-clear-imports">Remove Imported Packs</button>
+        </div>
+        <p class="hint" id="imported-count">Imported local questions: 0</p>
+      </div>
+
+      <div class="card stack">
+        <h2>Progress Backup &amp; Sync</h2>
+        <p class="hint">Export a single JSON backup to move progress between phone and laptop, or back up before clearing browser data.</p>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btn-export-backup">Export Backup (.json)</button>
+          <label class="btn-secondary file-btn">
+            Restore Backup (.json)
+            <input type="file" id="input-import-backup" accept=".json,application/json" hidden>
+          </label>
+        </div>
+        <p class="hint" id="backup-meta">Last backup: never</p>
+      </div>
+
+      <div class="card stack">
+        <h2>Privacy &amp; Copyright Check</h2>
+        <p class="hint">Keep scanned paid books/coaching sets strictly inside local <code>private/</code> (git-ignored) and import via the button above. Only push original/guideline-derived JSON in <code>bank/</code> if hosting on GitHub Pages.</p>
+        <div class="btn-row">
+          <button type="button" class="btn-danger-outline" id="btn-reset-progress">Reset All Progress</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native modal dialogs -->
+  <dialog id="dlg-flag" aria-labelledby="dlg-flag-title">
+    <h1 id="dlg-flag-title">Flag Question Error</h1>
+    <form method="dialog" class="stack">
+      <label class="stack-sm">
+        <span>What looks wrong? (wrong key, outdated Nepal guideline, typo)</span>
+        <textarea id="flag-note" rows="3" placeholder="e.g. Check NIP circular for HPV age"></textarea>
+      </label>
+      <div class="dlg-actions">
+        <button type="submit" value="cancel" class="btn-ghost" autofocus>Cancel</button>
+        <button type="submit" value="save" class="btn-primary">Save Flag</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-confirm" aria-labelledby="dlg-confirm-title">
+    <h1 id="dlg-confirm-title">Confirm</h1>
+    <p id="dlg-confirm-body"></p>
+    <form method="dialog" class="dlg-actions">
+      <button type="submit" value="cancel" class="btn-ghost" autofocus>Cancel</button>
+      <button type="submit" value="ok" class="btn-primary" id="dlg-confirm-ok">Confirm</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-info" aria-labelledby="dlg-info-title">
+    <h1 id="dlg-info-title">Notice</h1>
+    <div id="dlg-info-body" class="stack-sm"></div>
+    <form method="dialog" class="dlg-actions">
+      <button type="submit" value="ok" class="btn-primary" autofocus>OK</button>
+    </form>
+  </dialog>
+
+  <script src="bank/bundle.js?v=20261222-0934"></script>
+  <script src="lab.js?v=20261222-0934"></script>
+  <script src="app.js?v=20261222-0934"></script>
+  <script>
+    if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

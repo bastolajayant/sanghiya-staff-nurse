@@ -1,0 +1,10 @@
+{
+  "id": "./",
+  "name": "Sanghiya Staff Nurse 5th — Daily MCQ",
+  "short_name": "Nurse 5th",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e"
+}
